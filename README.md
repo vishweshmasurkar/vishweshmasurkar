@@ -12,7 +12,7 @@ I like building small, practical command-line tools.
 
 ## 🧑‍💻 About me
 
-- 🔭 Building [**vishcmd**](https://github.com/vishweshmasurkar/vishcmd) and [**TorDrive**](https://github.com/vishweshmasurkar/tordrive)
+- 🔭 Building [**vishcmd**](https://github.com/vishweshmasurkar/vishcmd), [**TorDrive**](https://github.com/vishweshmasurkar/tordrive) and [**GITTOR**](https://github.com/vishweshmasurkar/GITTOR)
 - 🐧 Into Linux and shell scripting
 - 🌱 Always learning and building more tools
 
@@ -25,9 +25,10 @@ I like building small, practical command-line tools.
 vishcmd checks every line of your file *before* running anything. If a line has a problem, it shows the reason in red and runs nothing. When every line is green, the commands run in order.
 
 - ✅ Catches syntax errors and missing commands before they run
-- 🔁 Repeats jobs on a schedule with autorun, and keeps them across reboots (needs systemd)
+- ⏱️ Runs jobs on a schedule, once after a delay, at login, or in a new terminal window
+- ♻️ Keeps a program running through reboots and crashes with `kpalive`
 - 🔄 Keeps git repos up to date with `getsyc`
-- 🔐 Tells you when something needs `sudo`
+- 🔐 Tells you when something may need `sudo`
 
 #### Quick start
 
@@ -36,10 +37,12 @@ git clone https://github.com/vishweshmasurkar/vishcmd.git
 cd vishcmd
 ./install.sh
 
-vishcmd commands.txt
+vishcmd commands.txt                    # check, then run
+vishcmd autorun i 1h commands.txt       # repeat every hour
+vishcmd kpalive qbittorrent             # keep a program running
 ```
 
-**Requirements:** Linux with Bash 4+. License: MIT.
+**Requirements:** Linux with Bash 4+ (scheduled repeats and `kpalive` need systemd). License: MIT.
 
 ### [TorDrive](https://github.com/vishweshmasurkar/tordrive)
 
@@ -63,8 +66,33 @@ On Windows, run `powershell -ExecutionPolicy Bypass -File install.ps1` in the pr
 
 **Built with:** Rust. License: Apache-2.0.
 
+### [GITTOR](https://github.com/vishweshmasurkar/GITTOR)
+
+**Decentralised code hosting over BitTorrent, with issues and pull requests.**
+
+- 🔗 One permanent link that always points to your newest publish
+- ✍️ Records signed with your key and stored in the DHT
+- 🌐 Built-in local web view with `gittor web`
+- 🖥️ Installers for Linux, macOS and Windows
+- ℹ️ Anyone with a link can read the repository, and someone must stay online to seed it
+
+#### Quick start
+
+```bash
+# from source (needs git, 7-Zip, aria2 and Rust)
+git clone https://github.com/vishweshmasurkar/GITTOR.git
+cd GITTOR
+cargo install --path . --locked
+
+gittor publish <repo>        # prints the permanent link and a snapshot link
+gittor seed <repo>           # keep running to share it
+gittor clone <link> <dir>
+```
+
+**Built with:** Rust. License: Apache-2.0.
+
 ## 📫 Connect
 
-Found a bug or have an idea? Open an issue on [vishcmd](https://github.com/vishweshmasurkar/vishcmd/issues) or [TorDrive](https://github.com/vishweshmasurkar/tordrive/issues). Feedback is welcome.
+Found a bug or have an idea? Open an issue on [vishcmd](https://github.com/vishweshmasurkar/vishcmd/issues), [TorDrive](https://github.com/vishweshmasurkar/tordrive/issues) or [GITTOR](https://github.com/vishweshmasurkar/GITTOR/issues). Feedback is welcome.
 
 ⭐ If these projects are useful to you, consider giving them a star.
